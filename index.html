@@ -971,31 +971,107 @@ body[data-mode] nav .mid::after{display:none}
 .phm{color:#fff;text-align:center;font-size:16px;line-height:1.5;padding:var(--s6)}
 body.phopen{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#phv{animation:none}}
-</style>
-<style>
-/* v25 invoices */
-.irow{grid-template-columns:64px 1fr 1fr!important}
-.irow .d{grid-column:1/-1}
-.irow .c{border:1.5px dashed var(--mute)!important}
-.ivl{display:block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:2px 0 6px}
-.ivc{display:flex;gap:10px}.ivc>div{flex:1;min-width:0}.ivc>.ivcc{flex:0 0 118px}
-.ivp{max-width:760px;margin:14px auto 0;background:#fff;color:#15121c;border-radius:18px;padding:18px 20px;box-shadow:0 10px 40px rgba(0,0,0,.08)}
-.ivh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.ivh b{font-size:16px}
-.ivtag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a5a00;background:#fff3d6;border-radius:8px;padding:3px 8px}
-.ivprog{height:8px;border-radius:6px;background:#ececf0;overflow:hidden}.ivprog i{display:block;height:100%;background:#1a9c4b;border-radius:6px}
-.ivsum{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0}.ivsum span{font-size:12px;color:#777;text-transform:uppercase;letter-spacing:.05em}.ivsum b{display:block;font-size:17px;color:#15121c;text-transform:none;letter-spacing:0;margin-top:2px}
-.ivpr{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #ececf0;font-size:14px}.ivpr span{flex:1;color:#555}
-.ivx{background:none;border:0;color:#999;font-size:16px;padding:4px 8px;cursor:pointer}
-.ivbt{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.ivnote{font-size:14px;color:#777;margin:4px 0 0}
-.ivt{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.ivt th{text-align:left;font-size:11px;color:#999;text-transform:uppercase;letter-spacing:.05em;padding:6px 6px 6px 0;border-bottom:1px solid #e6e4ea}.ivt td{padding:10px 6px 10px 0;border-bottom:1px solid #f0eff3;vertical-align:top}.ivt small{display:block;color:#999;font-size:12px}
-.gain{color:#1a9c4b}.loss{color:#d6343b}
-.ivd{background:var(--surf);border-radius:24px;padding:16px;box-shadow:inset 0 0 0 1px var(--rim)}
-.ivchips{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.ivchip{padding:7px 13px;border-radius:14px;font-size:13px;font-weight:600;background:var(--line);color:var(--ink);border:0}.ivchip.on{background:var(--ink);color:var(--bg)}
-.ivgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}.ivst span{display:block;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}.ivst b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
-.ivcur{font-weight:700;margin:10px 0 8px}.ivnote2{font-size:13px;color:var(--mute);margin:12px 0 0}
-.ivtop{margin-top:16px}.ivtr{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.ivtr small{display:block;font-size:12px;color:var(--mute)}.ivtr .ivtv{text-align:right}.ivtr .ivtv small.gain{color:#1a9c4b}.ivtr .ivtv small.loss{color:#d6343b}
-.ivd .gain{color:#1a9c4b}.ivd .loss{color:#d6343b}
+/* ===== v32: Movesync-style Today dashboard, assignees, motion system ===== */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1)}
+#v-home>.lbl,#v-home>.big,#v-home>.tot,#v-home>.af,#v-home>.stack{display:none!important}
+body[data-mode=tasks][data-tab=home] .ask{display:none!important}
+#hv2{padding:4px 18px 0}
+#hv2 .hh{display:flex;align-items:center;gap:12px;margin:2px 0 14px}
+#hv2 .hav{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;color:#15121c;flex:none;overflow:hidden}
+#hv2 .hav img{width:100%;height:100%;object-fit:cover}
+#hv2 .hg{flex:1;min-width:0;text-align:center}
+#hv2 .hg b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hv2 .hg span{font-size:13px;color:var(--mute)}
+#hv2 .hbt{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--surf);border:1px solid var(--line);flex:none}
+#hv2 .hbt svg{width:20px;height:20px;fill:currentColor;stroke:none}
+#hv2 .hero{position:relative;overflow:hidden;border-radius:28px;background:#d9c7ff;color:#15121c;padding:20px 20px 18px;min-height:156px}
+#hv2 .ht{font-size:35px;line-height:.96;font-weight:800;letter-spacing:-.045em;margin:0;max-width:62%}
+#hv2 .hero p{font-size:13px;line-height:1.35;margin:10px 0 14px;max-width:60%;opacity:.78}
+#hv2 .hf{position:absolute;right:-22px;top:-18px;width:164px;height:164px;animation:hfloat 7s var(--ease-io) infinite;pointer-events:none}
+@keyframes hfloat{50%{transform:translateY(9px) rotate(16deg)}}
+#hv2 .hrow{display:flex;align-items:center;min-height:32px}
+#hv2 .hrow .pa{margin-right:-9px;border-color:#d9c7ff}
+#hv2 .hrow .mo{font-size:12px;font-weight:700;margin-left:16px;background:rgba(21,18,28,.85);color:#fff;border-radius:14px;padding:5px 9px}
+#hv2 .hp{height:7px;border-radius:5px;background:rgba(21,18,28,.14);margin-top:14px;overflow:hidden}
+#hv2 .hp i{display:block;height:100%;border-radius:5px;background:#15121c;transform-origin:left;transform:scaleX(var(--p,0));transition:transform 520ms var(--ease-out)}
+#hv2.hin .hp i{animation:hgrow 700ms var(--ease-out) 120ms both}
+@keyframes hgrow{from{transform:scaleX(0)}}
+#hv2 .days{display:flex;gap:8px;margin:16px -18px 0;padding:2px 18px 4px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+#hv2 .days::-webkit-scrollbar,#hv2 .wr::-webkit-scrollbar{display:none}
+#hv2 .dp{flex:none;width:52px;height:80px;border-radius:26px;border:1.5px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;color:var(--ink);scroll-snap-align:start;transition:background-color 200ms var(--ease-out),color 200ms var(--ease-out),transform 160ms var(--ease-out)}
+#hv2 .dp b{font-size:16px;font-weight:700}
+#hv2 .dp .st{width:14px;height:14px;fill:currentColor;stroke:none;opacity:0}
+#hv2 .dp .st.y{opacity:1}
+#hv2 .dp.on{background:var(--ink);color:var(--bg)}
+#hv2 .dp:active{transform:scale(.94)}
+#hv2 .wr{display:flex;gap:8px;overflow-x:auto;margin:14px -18px 0;padding:0 18px;scrollbar-width:none}
+#hv2 .wr .chip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px 8px 8px}
+#hv2 .wr .chip.nv{padding-left:14px}
+#hv2 .sh{display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 12px}
+#hv2 .sh h3{font-size:25px;font-weight:800;letter-spacing:-.035em;margin:0}
+#hv2 .sh button{font-size:13px;color:var(--mute);font-weight:600;padding:6px 0}
+#hv2 .plan{display:flex;gap:12px;align-items:flex-start}
+#hv2 .pcol{flex:1;display:flex;flex-direction:column;gap:12px;min-width:0}
+#hv2 .pc{position:relative;border-radius:28px;padding:16px;color:#15121c;display:flex;flex-direction:column;cursor:pointer;overflow:hidden;text-align:left;transition:transform 160ms var(--ease-out),opacity 200ms ease}
+#hv2 .pc.h1{min-height:208px}#hv2 .pc.h2{min-height:166px}
+#hv2 .pc:active{transform:scale(.97)}
+#hv2 .pc .tg{font-size:12px;font-weight:600;opacity:.65;padding-right:38px}
+#hv2 .pc .tt{font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.08;margin:8px 0;word-break:break-word}
+#hv2 .pc .dd{font-size:12px;line-height:1.45;opacity:.78}
+#hv2 .pc .dd.late{color:#a3170f;opacity:1;font-weight:700}
+#hv2 .pc .ft{margin-top:auto;padding-top:16px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;min-width:0}
+#hv2 .pc .ft span.n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hv2 .pc .ft .un{border:1.5px dashed rgba(21,18,28,.4);border-radius:14px;padding:4px 10px;font-weight:600;opacity:.75}
+#hv2 .pc .ck2{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.6);display:grid;place-items:center;transition:transform 140ms var(--ease-out),background-color 160ms ease}
+#hv2 .pc .ck2:active{transform:scale(.88)}
+#hv2 .pc .ck2 svg{width:20px;height:20px;stroke:#15121c;fill:none;stroke-width:2}
+#hv2 .pc.dn{opacity:.55}#hv2 .pc.dn .tt{text-decoration:line-through}
+#hv2 .pc.dn .ck2{background:#15121c}#hv2 .pc.dn .ck2 svg{stroke:#fff}
+#hv2.hin .pc{animation:hrise 380ms var(--ease-out) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes hrise{from{opacity:0;transform:translateY(14px) scale(.98)}}
+#hv2 .pa,.pa{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:700;color:#15121c;border:2px solid rgba(255,255,255,.75);flex:none}
+#hv2 .emp{border:2px dashed var(--line);border-radius:28px;padding:34px 20px;text-align:center;color:var(--mute);font-size:15px;line-height:1.5}
+#hv2 .emp button{margin-top:14px}
+#hv2 .tm{display:flex;flex-direction:column;gap:10px}
+#hv2 .tr{display:flex;align-items:center;gap:12px;background:var(--surf);border:1px solid var(--line);border-radius:24px;padding:12px 14px;text-align:left;width:100%;transition:transform 160ms var(--ease-out)}
+#hv2 .tr:active{transform:scale(.98)}
+#hv2 .tr .pa{width:44px;height:44px;font-size:16px}
+#hv2 .tr .tx{flex:1;min-width:0}
+#hv2 .tr b{display:block;font-size:16px;font-weight:700}
+#hv2 .tr small{display:block;color:var(--mute);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hv2 .tr .pg2{height:6px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}
+#hv2 .tr .pg2 i{display:block;height:100%;border-radius:4px;background:var(--c);transform-origin:left}
+#hv2.hin .tr{animation:hrise 380ms var(--ease-out) both;animation-delay:calc(var(--i,0)*45ms + 200ms)}
+#hv2.hin .tr .pg2 i{animation:hgrow 600ms var(--ease-out) .35s both}
+#hv2 .tr .ct{font-size:22px;font-weight:800;letter-spacing:-.03em;text-align:right;line-height:1}
+#hv2 .tr .ct span{display:block;font-size:11px;font-weight:600;color:var(--mute);letter-spacing:0;margin-top:3px}
+.whoc{align-items:center}.whoc .chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px 7px 7px}.whoc .chip.nv{padding-left:14px}
+.whoc .pa{width:24px;height:24px;font-size:11px}
+.dwho{margin-top:var(--s4,16px)}
+/* tasks nav: same black pill as Money */
+body[data-mode=tasks] nav{background:#0b0b0d;border:0;border-radius:40px;padding:7px;box-shadow:0 14px 34px rgba(0,0,0,.28);-webkit-backdrop-filter:none;backdrop-filter:none}
+body[data-mode=tasks] nav .ind{display:none}
+body[data-mode=tasks] nav button{color:#a7a5b0;font-size:0;gap:0;padding:0;height:52px}
+body[data-mode=tasks] nav button .ic{width:52px;height:52px;border-radius:50%;transition:background-color 260ms var(--ease-out),transform 260ms var(--drawer)}
+body[data-mode=tasks] nav button.on{color:#0b0b0d}body[data-mode=tasks] nav button.on .ic{background:#fff!important;transform:scale(1.06)}
+body[data-mode=tasks] nav svg{fill:none!important}
+body[data-mode=tasks] nav .badge{font-size:11px}
+body[data-mode=tasks] nav button.mid{flex:1;width:auto;height:52px;margin:0;border-radius:0;background:none;box-shadow:none;color:#a7a5b0;transform:none}
+body[data-mode=tasks] nav button.mid.on{color:#0b0b0d;transform:none;box-shadow:none}
+body[data-mode=tasks] nav .mid::after{display:none}
+body[data-mode=tasks] nav .mid.on svg{animation:none}
+body[data-mode=tasks] nav .mid svg{width:24px;height:24px}
+/* motion system: press feedback + staggered entrances on every list */
+.acc,.msg,.set,.cr,.pr,.tr{transition:transform 160ms var(--ease-out),box-shadow 200ms var(--ease-out)}
+.acc[onclick]:active,.msg:active,.set:active,.cr:active,.pr:active{transform:scale(.98)}
+.view.on #accs>*,.view.on #bills>*,.view.on #msgs>*{animation:hrise 360ms var(--ease-out) both}
+.view.on #accs>:nth-child(1),.view.on #bills>:nth-child(1),.view.on #msgs>:nth-child(1){animation-delay:0ms}
+.view.on #accs>:nth-child(2),.view.on #bills>:nth-child(2),.view.on #msgs>:nth-child(2){animation-delay:40ms}
+.view.on #accs>:nth-child(3),.view.on #bills>:nth-child(3),.view.on #msgs>:nth-child(3){animation-delay:80ms}
+.view.on #accs>:nth-child(4),.view.on #bills>:nth-child(4),.view.on #msgs>:nth-child(4){animation-delay:120ms}
+.view.on #accs>:nth-child(5),.view.on #bills>:nth-child(5),.view.on #msgs>:nth-child(5){animation-delay:160ms}
+.view.on #accs>:nth-child(n+6),.view.on #bills>:nth-child(n+6),.view.on #msgs>:nth-child(n+6){animation-delay:200ms}
+@media(prefers-reduced-motion:reduce){#hv2 .hf{animation:none}#hv2.hin .pc,#hv2.hin .tr,#hv2.hin .hp i,#hv2.hin .tr .pg2 i{animation:none}.view.on #accs>*,.view.on #bills>*,.view.on #msgs>*{animation:none}}
 </style>
 </head><body>
 <div class="app" id="app">
@@ -1395,8 +1471,8 @@ function delAcc(id){const a=acct(id);if(!a)return;const ix=S.accts.indexOf(a),tx
 let MINC=false;
 function setInc(v,b){MINC=v;[...b.parentNode.children].forEach(c=>c.classList.toggle('on',c==b));$('mt_m').placeholder=v?'Source (salary, gift…)':'Merchant';$('mt_c').hidden=v;$('mt_sv').textContent=v?'Add money':'Save'}
 function openMTx(p){mi();MPRE=p||{};MINC=!!MPRE.inc;if(!S.accts.length){toast('Add an account first');openAccM();return}
- sheet(`<h3>${MINC?'Add money':'Add expense'}</h3><div class="tg"><button class="${MINC?'':'on'}" onclick="setInc(false,this)">Expense</button><button class="${MINC?'on':''}" onclick="setInc(true,this)">Money in</button></div>
- <div class="f"><input class="amtin" id="mt_a" type="number" inputmode="decimal" placeholder="0.00" value="${MPRE.a||''}"><input id="mt_m" placeholder="${MINC?'Source (salary, gift…)':'Merchant'}" value="${esc(MPRE.m||'')}"><select id="mt_c" ${MINC?'hidden':''}>${MCAT.map(c=>`<option>${c}</option>`).join('')}</select><select id="mt_k" onchange="curHint()">${S.accts.map(a=>`<option value="${a.id}" ${a.id==MPRE.k?'selected':''}>${esc(a.name)} (${a.cur})</option>`).join('')}</select></div><button class="save" id="mt_sv" onclick="saveMTx()">${MINC?'Add money':'Save'}</button>`);curHint()}
+ const dk=MPRE.k||(S.accts.find(a=>a.cur==selCur(homeCurs()))||S.accts[0]).id;sheet(`<h3>${MINC?'Add money':'Add expense'}</h3><div class="tg"><button class="${MINC?'':'on'}" onclick="setInc(false,this)">Expense</button><button class="${MINC?'on':''}" onclick="setInc(true,this)">Money in</button></div>
+ <div class="f"><input class="amtin" id="mt_a" type="number" inputmode="decimal" placeholder="0.00" value="${MPRE.a||''}"><input id="mt_m" placeholder="${MINC?'Source (salary, gift…)':'Merchant'}" value="${esc(MPRE.m||'')}"><select id="mt_c" ${MINC?'hidden':''}>${MCAT.map(c=>`<option>${c}</option>`).join('')}</select><select id="mt_k" onchange="curHint()">${S.accts.map(a=>`<option value="${a.id}" ${a.id==dk?'selected':''}>${esc(a.name)} (${a.cur})</option>`).join('')}</select></div><button class="save" id="mt_sv" onclick="saveMTx()">${MINC?'Add money':'Save'}</button>`);curHint()}
 function saveMTx(){const a=parseFloat($('mt_a').value);if(!(a>0)){toast('Enter an amount');return}const k=+$('mt_k').value,ac=acct(k);
  if(MINC){S.txs.push({id:Date.now(),m:$('mt_m').value.trim()||'Money added',c:'Income',a,acc:k,t:Date.now(),inc:true});ac.bal+=a}
  else{S.txs.push({id:Date.now(),m:$('mt_m').value.trim()||'Expense',c:$('mt_c').value,a,acc:k,t:Date.now()});ac.bal-=a}
@@ -2626,117 +2702,76 @@ const _pc31=phCommit;phCommit=function(item,P){const old=item&&item.im,ch=_pc31(
 addEventListener('online',()=>flushImgs());setInterval(flushImgs,60000);setTimeout(flushImgs,6000);
 
 
-/* ===== v25: invoices — real cost vs offered price, edit, payments received, email ===== */
-const r2i=v=>Math.round((+v||0)*100)/100,
- ivD=t=>new Date(t).toLocaleDateString('en',{day:'numeric',month:'short',year:'numeric'}),
- ivYmd=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},
- ivPays=i=>Array.isArray(i.pays)?i.pays:(i.paid?[{id:1,a:r2i(tot(i).g),t:i.issued||Date.now()}]:[]),
- ivRcv=i=>r2i(ivPays(i).reduce((s,p)=>s+p.a,0)),
- ivBal=i=>Math.max(0,r2i(tot(i).g-ivRcv(i))),
- ivCost=i=>i.items.reduce((s,x)=>s+x.q*(x.c||0),0),
- ivHasCost=i=>i.items.some(x=>x.c>0),
- ivProfit=i=>tot(i).s-ivCost(i);
-function ivNorm(i){if(!Array.isArray(i.pays))i.pays=ivPays(i).map(p=>({...p}))}
-function ivSync(i){i.paid=tot(i).g>0&&ivBal(i)<=0.004}
-function ivFind(id){return S.invs.find(x=>x.id==id)}
+/* ===== v32: Movesync-style Today dashboard + task assignees ===== */
+SETK.push('team');
+let HDAY=null,HWHO='*',HANIM=true,HT=0,WHO='',WTL=[''],HWL=['*'];
+const WC=['#f9b74a','#8f9cff','#ff9ad5','#b8f0c8','#e4c6ef','#f3f08f'];
+const meN=()=>((S.name||(USER&&USER.name)||'Me')+'').trim()||'Me';
+const team=()=>{const a=[meN()];(S.team||[]).concat(S.tasks.map(t=>t.who)).forEach(n=>{if(n&&!a.some(x=>x.toLowerCase()==String(n).toLowerCase()))a.push(n)});return a};
+const avC=n=>WC[[...String(n)].reduce((s,c)=>s+c.charCodeAt(0),0)%WC.length];
+const avH=(n,z)=>n?`<span class="pa" style="background:${avC(n)}${z?`;width:${z}px;height:${z}px;font-size:${Math.round(z*.42)}px`:''}" title="${esc(n)}">${esc(((n+'').trim()[0]||'?').toUpperCase())}</span>`:'';
+const dayS=ts=>{const d=new Date(ts);d.setHours(0,0,0,0);return d.getTime()};
+const STAR='<svg class="st%C" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
+const whoFilter=t=>HWHO=='*'||(HWHO==''?!t.who:(t.who||'').toLowerCase()==HWHO.toLowerCase());
+function homeV2(){const el=$('hv2');if(!el||!USER)return;
+ const n=Date.now(),t0=dayS(n);if(HDAY===null||(HDAY!==0&&HDAY<t0))HDAY=t0;
+ const inDay=(t,d)=>t.due&&t.due>=d&&t.due<d+DAY,late=t=>!t.done&&t.due&&t.due<t0;
+ let list=HDAY===0?S.tasks.slice():S.tasks.filter(t=>inDay(t,HDAY)||(HDAY===t0&&(late(t)||(!t.done&&!t.due))));
+ if(S.area&&S.area!='All')list=list.filter(t=>t.area==S.area);
+ list=list.filter(whoFilter).sort((a,b)=>(!!a.done-!!b.done)||((a.due||9e15)-(b.due||9e15)));
+ // hero: today's focus across everyone
+ const td=S.tasks.filter(t=>inDay(t,t0)||late(t)),tOpen=td.filter(t=>!t.done),tDone=td.filter(t=>t.done).length,pct=td.length?tDone/td.length:0;
+ const lastDue=tOpen.filter(t=>t.due&&t.due>=t0).reduce((m,t)=>Math.max(m,t.due),0);
+ const sub=!td.length?'Nothing planned for today yet.':tOpen.length?`Finish ${tOpen.length} task${tOpen.length>1?'s':''}${lastDue?' before '+new Date(lastDue).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):''}`:'All done. Enjoy the clear space.';
+ const ppl=[...new Set(tOpen.map(t=>t.who).filter(Boolean))],pv=ppl.slice(0,3).map(p=>avH(p,32)).join('')+(ppl.length>3?`<span class="mo">+${ppl.length-3}</span>`:'');
+ const flower=`<svg class="hf" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="hg" cx="38%" cy="32%"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#ff8f2a"/></radialGradient></defs><g fill="url(#hg)" transform="translate(60 60)">${[0,1,2,3,4,5].map(i=>`<ellipse rx="17" ry="30" cy="-24" transform="rotate(${i*60})"/>`).join('')}<circle r="20"/></g></svg>`;
+ // day pills
+ const days=[...Array(7)].map((_,i)=>{const d=new Date(t0);d.setDate(d.getDate()+i);return dayS(d)});
+ const pills=days.map(d=>{const has=S.tasks.some(t=>!t.done&&inDay(t,d));return`<button class="dp ${HDAY===d?'on':''}" onclick="pickDay(${d})" aria-label="${new Date(d).toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'})}">${STAR.replace('%C',has?' y':'')}<span>${new Date(d).toLocaleDateString('en',{weekday:'short'})}</span><b>${new Date(d).getDate()}</b></button>`}).join('');
+ // assignee filter
+ HWL=['*',...team(),''];
+ const chips=HWL.map((w,i)=>`<button class="chip ${HWHO===w?'on':''}${w===''||w=='*'?' nv':''}" onclick="pickWho(${i})">${w=='*'?'Everyone':w===''?'Unassigned':avH(w,22)+esc(w)}</button>`).join('');
+ const af=S.area&&S.area!='All'?`<button class="chip on nv" onclick="S.area='All';render()" aria-label="Clear area filter">${esc(S.area)} ✕</button>`:'';
+ // plan cards
+ const card=(t,i)=>{const ci=ai(t.area),tm=t.due?new Date(t.due).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'Anytime',dd=HDAY===0||late(t)?fmtDue(t.due):tm;
+  return`<div class="pc ${i%2?'h1':'h2'}${t.done?' dn':''}" style="background:${WC[ci%6]};--i:${i}" onclick="openDet(${t.id})"><div class="tg">${PRI[t.pri]||'Medium'} · ${esc(t.area)}${t.rep?' · Repeats':''}</div><button class="ck2" aria-label="${t.done?'Reopen':'Complete'}" onclick="event.stopPropagation();toggle(${t.id})">${ico(t.done?'Check':'Circle')}</button><div class="tt">${esc(t.title)}</div><div class="dd${late(t)?' late':''}">${late(t)?'Overdue · ':''}${esc(dd)}${t.subs&&t.subs.length?'<br>'+t.subs.filter(x=>x.d).length+' of '+t.subs.length+' steps':''}</div><div class="ft">${t.who?avH(t.who)+'<span class="n">'+esc(t.who)+'</span>':'<span class="un">Assign</span>'}</div></div>`};
+ const L=[],R=[];list.forEach((t,i)=>(i%2?R:L).push(card(t,i)));
+ const plan=list.length?`<div class="plan"><div class="pcol">${L.join('')}</div><div class="pcol">${R.join('')}</div></div>`:`<div class="emp">${S.tasks.length?'Nothing here.<br>Pick another day or add a task.':'Your plan is empty.<br>Add your first task.'}<br><button class="pill" onclick="openTask()">Add task</button></div>`;
+ // who is doing what
+ const rows=[...team(),''].map((p,i)=>{const ts=S.tasks.filter(t=>p===''?!t.who:(t.who||'').toLowerCase()==p.toLowerCase()),o=ts.filter(t=>!t.done),d=ts.length-o.length;if(!ts.length)return'';
+  const c=p===''?'#9a98a3':avC(p),nm=p===''?'Unassigned':p,idx=HWL.indexOf(p);
+  return`<button class="tr" style="--i:${i}" onclick="pickWho(${idx});$('main').scrollTo({top:$('hplan').offsetTop-70,behavior:'smooth'})"><span class="pa" style="background:${c}">${p===''?'?':esc((p.trim()[0]||'?').toUpperCase())}</span><span class="tx"><b>${esc(nm)}${p&&p.toLowerCase()==meN().toLowerCase()?' (you)':''}</b><small>${o.length?esc(o.slice(0,2).map(t=>t.title).join(', ')+(o.length>2?' +'+(o.length-2):'')):'All caught up'}</small><span class="pg2" style="--c:${c}"><i style="transform:scaleX(${ts.length?d/ts.length:0})"></i></span></span><span class="ct">${o.length}<span>open</span></span></button>`}).join('');
+ const g=(meN().split(/\s+/)[0]);
+ el.className=HANIM?'hin':'';
+ el.innerHTML=`<div class="hh"><div class="hav" style="background:var(--violet)">${S.pic?`<img src="${S.pic}" alt="">`:esc((meN()[0]||'?').toUpperCase())}</div><div class="hg"><b>Hello, ${esc(g)}</b><span>Today · ${new Date().toLocaleDateString('en',{day:'numeric',month:'short'})}</span></div><button class="hbt" onclick="openAsk()" aria-label="Plan my day"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></button></div>
+ <div class="hero"><h2 class="ht">Daily Focus</h2><p>${sub}</p><div class="hrow">${pv}</div><div class="hp" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct*100)}" aria-label="Done today"><i style="--p:${pct}"></i></div>${flower}</div>
+ <div class="days">${pills}</div><div class="wr">${af}${chips}</div>
+ <div class="sh" id="hplan"><h3>Your Plan</h3><button onclick="pickDay(${HDAY===0?t0:0})">${HDAY===0?'Back to days':'All tasks'}</button></div>${plan}
+ ${rows?`<div class="sh"><h3>Who is doing what</h3></div><div class="tm">${rows}</div>`:`<div class="sh"><h3>Who is doing what</h3></div><div class="emp">Assign a task to someone and their workload shows up here.</div>`}`;
+ if(HANIM){clearTimeout(HT);HT=setTimeout(()=>{HANIM=false},900)}}
+function pickDay(ts){HDAY=ts;HANIM=true;hap();homeV2()}
+function pickWho(i){HWHO=HWL[i]===undefined?'*':HWL[i];HANIM=true;hap();homeV2()}
+const _g32=go;go=function(t){if(t=='home'&&S.tab!='home')HANIM=true;_g32.apply(this,arguments)};
+const _R32=render;render=function(){_R32();if(typeof LOADING!='undefined'&&LOADING)return;try{homeV2();decorUp()}catch(e){console.error(e)}};
+document.getElementById('v-home').insertAdjacentHTML('afterbegin','<div id="hv2"></div>');
+// assignee shown in Upcoming
+function decorUp(){document.querySelectorAll('#bills .acc[data-sw^="tx:"]').forEach(e=>{const t=S.tasks.find(x=>x.id==e.dataset.sw.slice(3)),s=e.querySelector('b+span');if(t&&t.who&&s&&!s.dataset.w){s.dataset.w=1;s.textContent+=' · '+t.who}})}
+// assign picker in New task
+const whoChips=(sel,fn)=>{WTL=['',...team()];return WTL.map((n,i)=>`<button class="chip ${sel===n?'on':''}${n?'':' nv'}" onclick="${fn}(${i},this)">${n?avH(n,24)+esc(n):'Nobody'}</button>`).join('')};
+const _ot32=openTask;openTask=function(){_ot32();WHO=(HWHO!='*'&&HWHO)?HWHO:'';const sh=$('sheet'),f=sh&&sh.querySelector('.f');if(!f)return;
+ const blk=`<div class="sl">Assign to</div><div class="chips whoc" id="twho">${whoChips(WHO,'pickW')}</div><input id="tnw" placeholder="Or add a new person" maxlength="24" aria-label="New person">`,
+ sl=[...f.querySelectorAll('.sl')].find(x=>x.textContent.trim()=='Priority');
+ if(sl)sl.insertAdjacentHTML('beforebegin',blk);else f.insertAdjacentHTML('beforeend',blk)};
+function pickW(i,b){WHO=WTL[i]||'';hap();[...b.parentNode.children].forEach(c=>c.classList.toggle('on',c==b))}
+const _st32=saveTask;saveTask=function(){const nw=($('tnw')&&$('tnw').value.trim())||'',n0=S.tasks.length;let w=WHO;
+ if(nw){w=team().find(x=>x.toLowerCase()==nw.toLowerCase())||nw;if(!team().some(x=>x.toLowerCase()==nw.toLowerCase())){S.team=S.team||[];S.team.push(nw)}}
+ _st32();if(S.tasks.length>n0&&w){S.tasks[S.tasks.length-1].who=w;render()}};
+// assign picker in Task details
+const _dh32=detHTML;detHTML=function(t){const h=_dh32(t);
+ const blk=`<div class="f dwho"><div class="sl">Assigned to</div><div class="chips whoc">${whoChips(t.who||'','dwSet')}</div><div class="dsa"><input id="dw_n" placeholder="Add a person" maxlength="24" aria-label="New person" onkeydown="if(event.key=='Enter'){event.preventDefault();dwAdd()}"><button class="pill" onclick="dwAdd()">Add</button></div></div>`;
+ return h.replace('<div class="acts"',blk+'<div class="acts"')};
+function dwSet(i){const t=S.tasks.find(x=>x.id==DT);if(!t)return;t.who=WTL[i]||'';hap();refDet()}
+function dwAdd(){const t=S.tasks.find(x=>x.id==DT),i=$('dw_n');if(!t||!i)return;const v=i.value.trim();if(!v)return;
+ const ex=team().find(x=>x.toLowerCase()==v.toLowerCase());if(!ex){S.team=S.team||[];S.team.push(v)}t.who=ex||v;refDet()}
 
-/* ---- form (new + edit) ---- */
-function ivRow(x){const d=document.createElement('div');d.className='irow';
- d.innerHTML=`<input class="d" list="iv_it" oninput="ivPickItem(this)" autocomplete="off" placeholder="Description" value="${esc(x?x.d:'')}"><input class="q" type="number" inputmode="decimal" placeholder="Qty" value="${x?x.q:1}"><input class="p" type="number" inputmode="decimal" placeholder="Price to client" value="${x&&x.p?x.p:''}"><input class="c" type="number" inputmode="decimal" placeholder="Your real cost" value="${x&&x.c?x.c:''}">`;
- $('iv_i').appendChild(d)}
-addRow=function(){ivRow()};
-function ivForm(i,no){const e=!!i;
- return `<h3>${e?'Edit '+no:'New invoice'}</h3>${ivLists()}<div class="f"><input id="iv_c" list="iv_cl" oninput="ivPickClient(this)" autocomplete="off" placeholder="Client name" value="${e?esc(i.client):''}"><input id="iv_e" type="email" placeholder="Client email (optional)" value="${e?esc(i.email||''):''}"><input id="iv_p" type="tel" inputmode="tel" placeholder="Client WhatsApp with country code, e.g. 9779812345678" value="${e?esc(i.phone||''):''}">
- ${e?`<span class="ivl">Due date</span><input id="iv_dd" type="date" value="${ivYmd(i.due)}">`:`<select id="iv_d"><option value="7">Due in 7 days</option><option value="14" selected>Due in 14 days</option><option value="30">Due in 30 days</option></select>`}
- <div class="ivc"><div class="ivcc"><span class="ivl">Currency</span><select id="iv_u">${CURS.map(c=>`<option ${c==(e?i.cur:S.base)?'selected':''}>${c}</option>`).join('')}</select></div><div><span class="ivl">Tax %</span><input id="iv_t" type="number" inputmode="decimal" placeholder="0" value="${e?(i.tax||0):(S.biz.tax||0)}"></div></div></div>
- <div class="sl">Items</div><div id="iv_i" class="f"></div><p class="note2" style="margin:8px 0 12px">“Price to client” goes on the invoice. “Your real cost” is private: it is never printed, sent on WhatsApp or emailed.</p><button class="pill g" style="margin-bottom:14px" onclick="addRow()">+ Add item</button>
- <div class="f"><input id="iv_n" placeholder="Notes (payment details, thanks…)" value="${e?esc(i.notes||''):''}"></div>
- <button class="save" onclick="ivSave('${no}',${e?i.id:0})">${e?'Save changes':'Create '+no}</button>${e?`<button class="pill g" style="width:100%;margin-top:10px" onclick="ivBack(${i.id})">Cancel</button>`:''}`}
-openInv=function(){mi();const n='INV-'+String(S.invs.length+1).padStart(3,'0');sheet(ivForm(null,n));ivRow()};
-function ivEdit(id){const i=ivFind(id);if(!i)return;closeInv();sheet(ivForm(i,i.no));i.items.forEach(ivRow)}
-function ivBack(id){closeSheet();viewInv(id)}
-function ivSave(no,id){
- const items=[...document.querySelectorAll('#iv_i .irow')].map(r=>({d:r.querySelector('.d').value.trim(),q:parseFloat(r.querySelector('.q').value)||0,p:parseFloat(r.querySelector('.p').value)||0,c:parseFloat(r.querySelector('.c').value)||0})).filter(x=>x.d&&x.q&&x.p);
- if(!$('iv_c').value.trim()||!items.length){toast('Add a client and one item');return}
- const f={client:$('iv_c').value.trim(),email:$('iv_e').value.trim(),phone:$('iv_p').value.trim(),cur:$('iv_u').value,tax:parseFloat($('iv_t').value)||0,items,notes:$('iv_n').value.trim()};
- S.base=f.cur;
- if(id){const i=ivFind(id);if(!i)return;ivNorm(i);Object.assign(i,f);const dd=$('iv_dd').value;if(dd)i.due=new Date(dd+'T23:59:00').getTime();ivSync(i);closeSheet();render();viewInv(id);toast('Invoice updated');return}
- const inv={id:Date.now(),no,issued:Date.now(),due:Date.now()+$('iv_d').value*DAY,paid:false,pays:[],...f};
- S.invs.unshift(inv);closeSheet();render();viewInv(inv.id)}
-saveInv=function(no){ivSave(no,0)};
-
-/* ---- payments received ---- */
-function ivPayOpen(id){const i=ivFind(id);if(!i)return;const T=tot(i),bal=ivBal(i);closeInv();
- sheet(`<h3>Record payment</h3><p class="note2" style="margin:0 0 12px">${esc(i.no)} · ${esc(i.client)}<br>Total ${fm(T.g,i.cur)} · Received ${fm(ivRcv(i),i.cur)} · <b>Balance ${fm(bal,i.cur)}</b></p><div class="f"><input class="amtin" id="ip_a" type="number" inputmode="decimal" value="${bal||''}" placeholder="Amount received"><span class="ivl">Date received</span><input id="ip_d" type="date" value="${ivYmd(Date.now())}"></div><button class="save" onclick="ivPaySave(${id})">Save payment</button><button class="pill g" style="width:100%;margin-top:10px" onclick="ivBack(${id})">Cancel</button>`)}
-function ivPaySave(id){const i=ivFind(id);if(!i)return;const a=r2i($('ip_a').value),bal=ivBal(i);
- if(!(a>0)){toast('Enter the amount received');return}
- if(a>bal+0.004){toast('More than the balance ('+fm(bal,i.cur)+')');return}
- ivNorm(i);const dv=$('ip_d').value;i.pays.push({id:Date.now(),a,t:dv?new Date(dv+'T12:00:00').getTime():Date.now()});ivSync(i);closeSheet();render();viewInv(id);toast(i.paid?'Paid in full':'Payment recorded')}
-function ivPayDel(id,pid){const i=ivFind(id);if(!i)return;ivNorm(i);i.pays=i.pays.filter(p=>p.id!=pid);ivSync(i);render();viewInv(id)}
-function ivMarkPaid(id){const i=ivFind(id);if(!i)return;const b=ivBal(i);if(b<=0)return;ivNorm(i);i.pays.push({id:Date.now(),a:b,t:Date.now()});ivSync(i);render();viewInv(id);toast('Marked paid')}
-
-/* ---- invoice view ---- */
-viewInv=function(id){const i=ivFind(id);if(!i)return;const T=tot(i),b=S.biz||{},rc=ivRcv(i),bal=ivBal(i),pays=ivPays(i),part=rc>0&&bal>0,has=ivHasCost(i),pf=ivProfit(i),pct=T.g>0?Math.min(100,rc/T.g*100):0;
- $('invv').innerHTML=`<div class="bar2 noprint"><button class="pill g" onclick="closeInv()">Close</button><button class="pill g" onclick="ivEdit(${i.id})">Edit</button><button class="pill wa" onclick="waInv(${i.id})">WhatsApp</button><button class="pill g" onclick="emailInv(${i.id})">Email</button><button class="pill" onclick="window.print()">Print / PDF</button><button class="pill g" onclick="delInv(${i.id})">Delete</button></div>
-<div id="invdoc"><div class="ih"><div><div class="bn">${esc(b.name||'Your business')}</div><div class="ad">${esc(b.addr||'')}<br>${esc(b.email||'')} ${esc(b.phone||'')}</div></div><div class="it"><div class="tt">INVOICE</div><div>${i.no}</div>${i.paid?'<div class="st">PAID</div>':part?'<div class="st" style="border-color:#d98a00;color:#d98a00">PARTLY PAID</div>':''}</div></div>
-<div class="im"><div><span>Bill to</span><b>${esc(i.client)}</b>${esc(i.email||'')}</div><div><span>Issued</span><b>${ivD(i.issued)}</b></div><div><span>Due</span><b>${ivD(i.due)}</b></div></div>
-<table><tr><th>Description</th><th>Qty</th><th>Price</th><th>Amount</th></tr>${i.items.map(x=>`<tr><td>${esc(x.d)}</td><td>${x.q}</td><td>${fm(x.p,i.cur)}</td><td>${fm(x.q*x.p,i.cur)}</td></tr>`).join('')}</table>
-<div class="tl"><div><span>Subtotal</span>${fm(T.s,i.cur)}</div>${i.tax?`<div><span>Tax ${i.tax}%</span>${fm(T.t,i.cur)}</div>`:''}<div class="gt"><span>Total</span>${fm(T.g,i.cur)}</div>${part?`<div><span>Paid</span>${fm(rc,i.cur)}</div><div class="gt" style="font-size:17px"><span>Balance due</span>${fm(bal,i.cur)}</div>`:''}</div>${i.notes?`<p class="nt">${esc(i.notes)}</p>`:''}</div>
-
-<div class="ivp noprint"><div class="ivh"><b>Payments</b><span class="ivtag">Only you see this</span></div>
-<div class="ivprog"><i style="width:${pct}%"></i></div>
-<div class="ivsum"><span>Received<b>${fm(rc,i.cur)}</b></span><span>Balance<b>${fm(bal,i.cur)}</b></span></div>
-${pays.length?pays.map(p=>`<div class="ivpr"><span>${ivD(p.t)}</span><b>${fm(p.a,i.cur)}</b><button class="ivx" aria-label="Remove payment" onclick="ivPayDel(${i.id},${p.id})">✕</button></div>`).join(''):'<p class="ivnote">No payment received yet.</p>'}
-${bal>0?`<div class="ivbt"><button class="pill" onclick="ivPayOpen(${i.id})">Record payment</button><button class="pill g" onclick="ivMarkPaid(${i.id})">Mark fully paid</button><button class="pill wa" onclick="waRemind(${i.id})">Send reminder</button></div>`:''}</div>
-
-<div class="ivp noprint"><div class="ivh"><b>Real cost vs offered</b><span class="ivtag">Only you see this</span></div>
-${has?`<table class="ivt"><tr><th>Item</th><th>Real</th><th>Offered</th><th>Profit</th></tr>${i.items.map(x=>{const g=x.q*(x.p-(x.c||0));return`<tr><td>${esc(x.d)}<small>${x.q} × ${fm(x.p,i.cur)}</small></td><td>${x.c?fm(x.q*x.c,i.cur):'—'}</td><td>${fm(x.q*x.p,i.cur)}</td><td class="${x.c?(g<0?'loss':'gain'):''}">${x.c?fm(g,i.cur):'—'}</td></tr>`}).join('')}</table>
-<div class="ivsum" style="margin-top:12px"><span>Real cost<b>${fm(ivCost(i),i.cur)}</b></span><span>Offered<b>${fm(T.s,i.cur)}</b></span><span>Profit<b class="${pf<0?'loss':'gain'}">${fm(pf,i.cur)}${T.s>0?` · ${Math.round(pf/T.s*100)}%`:''}</b></span></div>`:`<p class="ivnote">No real cost added yet. Tap Edit and fill “Your real cost” on each item to track your profit.</p>`}</div>`;
- $('invv').hidden=false};
-
-/* ---- WhatsApp + email: offered prices only ---- */
-function ivLines(i,bold){const B=s=>bold?`*${s}*`:s,T=tot(i),b=S.biz||{},rc=ivRcv(i),bal=ivBal(i),late=!i.paid&&i.due<Date.now(),days=Math.round((i.due-Date.now())/DAY),
- status=i.paid?'Paid':rc>0?'Partly paid':late?`Overdue by ${wplural(Math.max(1,-days),'day')}`:days<=0?'Due today':`Due in ${wplural(days,'day')}`;
- return [B('INVOICE '+i.no),b.name?`From: ${b.name}`:null,`Bill to: ${i.client}`,`Issued: ${ivD(i.issued)}`,`Due: ${ivD(i.due)}`,`Status: ${status}`,'',B('Items'),
- ...i.items.map((x,n)=>`${n+1}. ${x.d} · ${x.q} × ${fm(x.p,i.cur)} = ${fm(x.q*x.p,i.cur)}`),'',
- i.tax?`Subtotal: ${fm(T.s,i.cur)}`:null,i.tax?`Tax (${i.tax}%): ${fm(T.t,i.cur)}`:null,B(`Total: ${fm(T.g,i.cur)}`),
- rc>0&&bal>0?`Paid so far: ${fm(rc,i.cur)}`:null,rc>0&&bal>0?B(`Balance due: ${fm(bal,i.cur)}`):null,
- i.notes?'':null,i.notes?`Note: ${i.notes}`:null,'',i.paid?'Thank you for your payment!':'Please let me know once paid. Thank you!'].filter(x=>x!==null)}
-waInv=function(id){const i=ivFind(id);if(!i)return;const ph=(i.phone||'').replace(/\D/g,'');
- window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(ivLines(i,true).concat(['','_Sent from Fin_']).join('\n')),'_blank','noopener')};
-function emailInv(id){const i=ivFind(id);if(!i)return;const b=S.biz||{};
- location.href='mailto:'+encodeURIComponent(i.email||'')+'?subject='+encodeURIComponent('Invoice '+i.no+(b.name?' from '+b.name:''))+'&body='+encodeURIComponent(ivLines(i,false).join('\r\n'))}
-
-/* ---- saved clients + items (built from your past invoices) ---- */
-function ivClients(){const m={};S.invs.slice().sort((x,y)=>y.issued-x.issued).forEach(i=>{const k=(i.client||'').trim().toLowerCase();if(!k)return;const o=m[k]=m[k]||{n:i.client,e:'',p:''};if(!o.e&&i.email)o.e=i.email;if(!o.p&&i.phone)o.p=i.phone});return m}
-function ivItems(){const m={};S.invs.slice().sort((x,y)=>y.issued-x.issued).forEach(i=>i.items.forEach(x=>{const k=(x.d||'').trim().toLowerCase();if(k&&!m[k])m[k]={d:x.d,p:x.p,c:x.c||0}}));return m}
-function ivLists(){return `<datalist id="iv_cl">${Object.values(ivClients()).map(c=>`<option value="${esc(c.n)}">`).join('')}</datalist><datalist id="iv_it">${Object.values(ivItems()).map(c=>`<option value="${esc(c.d)}">`).join('')}</datalist>`}
-function ivPickClient(el){const c=ivClients()[el.value.trim().toLowerCase()];if(!c)return;if(!$('iv_e').value&&c.e)$('iv_e').value=c.e;if(!$('iv_p').value&&c.p)$('iv_p').value=c.p}
-function ivPickItem(el){const it=ivItems()[el.value.trim().toLowerCase()],r=el.closest('.irow');if(!it||!r)return;const p=r.querySelector('.p'),c=r.querySelector('.c');if(!p.value&&it.p)p.value=it.p;if(!c.value&&it.c)c.value=it.c}
-
-/* ---- WhatsApp payment reminder ---- */
-function waRemind(id){const i=ivFind(id);if(!i)return;const b=S.biz||{},T=tot(i),rc=ivRcv(i),bal=ivBal(i),ph=(i.phone||'').replace(/\D/g,''),days=Math.round((i.due-Date.now())/DAY),
- when=i.due<Date.now()?`It was due on ${ivD(i.due)} (${wplural(Math.max(1,-days),'day')} ago).`:days<=0?'It is due today.':`It is due on ${ivD(i.due)}.`;
- const L=[`Hi ${i.client},`,'',`A friendly reminder about *${i.no}*${b.name?' from '+b.name:''}.`,`Total: ${fm(T.g,i.cur)}`,rc>0?`Paid so far: ${fm(rc,i.cur)}`:null,`*Balance due: ${fm(bal,i.cur)}*`,when,'','Please let me know once it is paid. Thank you! 🙏'].filter(x=>x!==null);
- window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(L.join('\n')),'_blank','noopener')}
-
-/* ---- profit dashboard ---- */
-let IVP='month';
-function ivSetP(p){IVP=p;ivList()}
-function ivRange(){const n=new Date(),y=n.getFullYear(),m=n.getMonth();return IVP=='month'?[new Date(y,m,1).getTime(),Infinity]:IVP=='last'?[new Date(y,m-1,1).getTime(),new Date(y,m,1).getTime()]:[0,Infinity]}
-function ivDash(){if(!S.invs.length)return'';const[a,b]=ivRange(),L=S.invs.filter(i=>i.issued>=a&&i.issued<b),sum=(X,f)=>X.reduce((s,i)=>s+f(i),0),
- chips=`<div class="ivchips">${[['month','This month'],['last','Last month'],['all','All time']].map(([k,l])=>`<button class="ivchip${IVP==k?' on':''}" onclick="ivSetP('${k}')">${l}</button>`).join('')}</div>`;
- if(!L.length)return`<div class="ivd">${chips}<p class="ivnote2">No invoices in this period.</p></div>`;
- return`<div class="ivd">${chips}`+[...new Set(L.map(i=>i.cur))].map(c=>{const X=L.filter(i=>i.cur==c),wc=X.filter(ivHasCost),pf=sum(wc,ivProfit),base=sum(wc,i=>tot(i).s),od=X.filter(i=>ivBal(i)>0&&i.due<Date.now()).length,
-  cl={};X.forEach(i=>{const k=i.client.trim().toLowerCase(),o=cl[k]=cl[k]||{n:i.client,bill:0,pf:0,hc:0,owe:0,cnt:0};o.bill+=tot(i).g;o.owe+=ivBal(i);o.cnt++;if(ivHasCost(i)){o.pf+=ivProfit(i);o.hc=1}});
-  const top=Object.values(cl).sort((x,y)=>y.bill-x.bill).slice(0,5);
-  return`${[...new Set(L.map(i=>i.cur))].length>1?`<div class="ivcur">${c}</div>`:''}<div class="ivgrid"><div class="ivst"><span>Billed</span><b>${fm(sum(X,i=>tot(i).g),c)}</b></div><div class="ivst"><span>Received</span><b>${fm(sum(X,ivRcv),c)}</b></div><div class="ivst"><span>Pending${od?` · ${od} overdue`:''}</span><b>${fm(sum(X,ivBal),c)}</b></div><div class="ivst"><span>Profit${wc.length&&base>0?` · ${Math.round(pf/base*100)}%`:''}</span><b class="${pf<0?'loss':wc.length?'gain':''}">${wc.length?fm(pf,c):'—'}</b></div></div>
-  ${wc.length<X.length?`<p class="ivnote2">${wc.length?X.length-wc.length+' invoice'+(X.length-wc.length>1?'s have':' has')+' no real cost, so '+(X.length-wc.length>1?'they are':'it is')+' left out of profit.':'Add your real cost to items (Edit) to see profit.'}</p>`:''}
-  <div class="ivtop"><span class="ivl">Top clients</span>${top.map(t=>`<div class="ivtr"><span><b>${esc(t.n)}</b><small>${t.cnt} invoice${t.cnt>1?'s':''}${t.owe>0?' · owes '+fm(t.owe,c):''}</small></span><span class="ivtv"><b>${fm(t.bill,c)}</b>${t.hc?`<small class="${t.pf<0?'loss':'gain'}">Profit ${fm(t.pf,c)}</small>`:''}</span></div>`).join('')}</div>`}).join('')+`</div>`}
-
-/* ---- invoice list: dashboard, balances, status, reminder ---- */
-function ivList(){const el=$('v-ilist');if(!el||!USER)return;const n=Date.now(),open=S.invs.filter(i=>ivBal(i)>0),owed=sumBy(open,i=>i.cur,i=>ivBal(i));
- const sub=S.invs.length?(Object.keys(owed).length?fmm(owed)+' unpaid':'All paid'):'Create your first invoice';
- el.innerHTML=`<h2>Invoices</h2><div class="sub">${sub}</div>`+ivDash()+(S.invs.length?S.invs.map((i,k)=>{const rc=ivRcv(i),bal=ivBal(i),st=i.paid?'Paid':rc>0?'Partly paid · '+fm(bal,i.cur)+' left':i.due<n?'Overdue':'Unpaid';return`<div class="acc" style="--c:${pal(k+2)};color:${dark(k+2)};cursor:pointer" onclick="viewInv(${i.id})"><div class="al"><div class="logo">${ico('Receipt')}</div><div class="am"><b>${esc(i.client)}</b><span>${i.no} · ${st}</span></div></div><div class="amt">${fm(tot(i).g,i.cur)}${bal>0?`<span><button class="pill" style="margin-top:6px" onclick="event.stopPropagation();waRemind(${i.id})">Remind</button></span>`:''}</div></div>`}).join(''):empty('Receipt','No invoices yet.<br><button class="pill" style="margin-top:16px" onclick="openInv()">New invoice</button>'))}
-const _R25i=render;render=function(){_R25i();try{ivList()}catch(e){console.error(e)}};
 </script></body></html>
