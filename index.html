@@ -1073,6 +1073,71 @@ body[data-mode=tasks] nav .mid svg{width:24px;height:24px}
 .view.on #accs>:nth-child(n+6),.view.on #bills>:nth-child(n+6),.view.on #msgs>:nth-child(n+6){animation-delay:200ms}
 @media(prefers-reduced-motion:reduce){#hv2 .hf{animation:none}#hv2.hin .pc,#hv2.hin .tr,#hv2.hin .hp i,#hv2.hin .tr .pg2 i{animation:none}.view.on #accs>*,.view.on #bills>*,.view.on #msgs>*{animation:none}}
 </style>
+<style id="pe-css">
+/* ===== polish layer: alignment, icons, motion, widgets ===== */
+:root{--pe-out:cubic-bezier(.23,1,.32,1);--pe-drawer:cubic-bezier(.32,.72,0,1)}
+/* icons: one stroke system, zero specificity so existing sizes still win */
+:where(svg.i){width:20px;height:20px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+:where(svg.i .f){fill:currentColor;fill-opacity:.14}
+:where(button,.chip,.pill,.plan,.ask):has(>svg.i){display:inline-flex;align-items:center;justify-content:center;gap:8px}
+:where(.logo,.hbt,.ck2,.cbtn,.gear,.plus){display:grid;place-items:center}
+.logo .i{width:22px;height:22px}
+/* top bar: one 44px row, one baseline */
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px 8px!important;transition:box-shadow 200ms ease}
+.top.sc{box-shadow:0 1px 0 var(--line),0 10px 24px rgba(0,0,0,.05)}
+#avs{margin-right:auto;display:flex;align-items:center;height:44px}
+.top .modes{height:44px;flex:none;align-items:center}
+.top .cbtn,.top .gear{width:44px;height:44px;flex:none;padding:0;border-radius:50%;display:grid;place-items:center;position:relative}
+/* bottom nav: active icon was white on a white disc */
+body[data-mode] nav button.on .ic,body[data-mode=tasks] nav button.on .ic{background:none!important;transform:none!important}
+body[data-mode] nav button.on,body[data-mode=tasks] nav button.on{color:#fff!important;background:#2d2d32!important}
+body[data-mode] nav button.on .ic{animation:pe-pop 320ms var(--pe-out)}
+body[data-mode] nav .badge{top:3px!important;right:auto!important;left:26px!important;box-shadow:0 0 0 2px #0b0b0d}
+@keyframes pe-pop{from{transform:scale(.8);opacity:.4}}
+/* home: week strip clipped on the left, plan titles cut off */
+#hv2 .days{padding-inline:18px;scroll-padding-inline:18px}
+#hv2 .pc .tt{white-space:normal!important;overflow-wrap:anywhere}
+.sheet select{flex:none;min-width:84px}.sheet input{min-width:0;text-overflow:ellipsis}
+/* motion: press, hover (pointer only), complete */
+:where(.chip,.pill,.fab,.ask,.hbt,.cbtn,.gear,.av,.wg[role=button]){transition:transform 160ms var(--pe-out),opacity 160ms ease}
+:where(.chip,.pill,.fab,.ask,.hbt,.cbtn,.gear,.wg[role=button]):active{transform:scale(.97)}
+.pe-done{transform:scale(.97)!important;opacity:.5;transition:transform 200ms var(--pe-out),opacity 200ms ease!important}
+/* widgets */
+#wgt{margin:4px 0 6px}
+#wgt .wh{display:flex;justify-content:space-between;align-items:center;padding:0 18px;margin:10px 0}
+#wgt .wh b{font-size:15px;font-weight:700;letter-spacing:-.01em}
+#wgt .wh button{font-size:13px;font-weight:600;color:var(--mute);padding:8px 12px;margin:-8px -12px;border-radius:12px}
+#wgt .wr{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 18px 14px;scrollbar-width:none;overscroll-behavior-x:contain}
+#wgt .wr::-webkit-scrollbar{display:none}
+.wg{flex:none;scroll-snap-align:start;width:156px;height:156px;border-radius:28px;padding:14px;background:var(--surf);border:1px solid var(--line);color:var(--ink);display:flex;flex-direction:column;text-align:left;position:relative;overflow:hidden;cursor:pointer;outline-offset:2px}
+.wg.w2{width:324px}
+.wg.c1{background:var(--lilac);color:#15121c;border-color:transparent}.wg.c2{background:var(--lime);color:#15121c;border-color:transparent}
+.wg.c3{background:#0b0b0d;color:#fff;border-color:transparent}.wg.c4{background:var(--peri);color:#15121c;border-color:transparent}.wg.c5{background:var(--peach);color:#15121c;border-color:transparent}
+.wg .k{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;line-height:16px;opacity:.65}
+.wg .k .i{width:16px;height:16px}
+.wg .v{font-size:30px;font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;margin-top:auto}
+.wg .s{font-size:12px;line-height:1.3;margin-top:6px;opacity:.65;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.wg .t{font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-top:auto;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.wg .ring{position:absolute;top:12px;right:12px;width:44px;height:44px;transform:rotate(-90deg)}
+.wg .ring circle{fill:none;stroke-width:5;stroke-linecap:round}.wg .ring .bg{stroke:currentColor;opacity:.18}
+.wg .ring .fg{stroke:currentColor;stroke-dasharray:113.1;transition:stroke-dashoffset 600ms var(--pe-out)}
+.wg .bars{display:flex;align-items:flex-end;gap:8px;height:70px;margin-top:auto}
+.wg .bars i{flex:1;border-radius:6px;background:currentColor;opacity:.25;min-height:4px;transform-origin:bottom;transition:transform 500ms var(--pe-out)}
+.wg .bars i.td{opacity:1}
+.wg .eye{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:inherit}
+.wg .qa{display:flex;justify-content:space-between;margin-top:auto}
+.wg .qa button{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:600;width:64px}
+.wg .qa span{width:52px;height:52px;border-radius:50%;background:rgba(21,18,28,.1);display:grid;place-items:center}
+.wg .qa .i{width:22px;height:22px}
+#wgt.in .wg{animation:pe-in 360ms var(--pe-out) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes pe-in{from{opacity:0;transform:translateY(8px) scale(.98)}}
+@media(hover:hover) and (pointer:fine){.wg[role=button]:hover{transform:translateY(-2px)}}
+.wgr{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.wgr>div{flex:1;min-width:0}.wgr b{display:block;font-size:15px}.wgr small{color:var(--mute);font-size:12px}
+.wgr button{border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;background:var(--line)}.wgr button.on{background:var(--ink);color:var(--bg)}
+.wgn{font-size:12px;color:var(--mute);line-height:1.5;margin:14px 0 0}.wgn code{background:var(--line);border-radius:6px;padding:1px 5px}
+@media(prefers-reduced-motion:reduce){#wgt.in .wg,body[data-mode] nav button.on .ic{animation:none}.wg .ring .fg,.wg .bars i{transition:none}}
+</style>
 </head><body>
 <div class="app" id="app">
  <div class="top"><div id="avs" style="display:flex"></div><button class="plus" onclick="openArea()" aria-label="Add area"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="cur" id="curBtn" onclick="go('home')">Today</button><button class="gear" onclick="go('set')" aria-label="Settings"><span class="sdot off" id="sdot"></span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button></div>
@@ -2774,4 +2839,59 @@ function dwSet(i){const t=S.tasks.find(x=>x.id==DT);if(!t)return;t.who=WTL[i]||'
 function dwAdd(){const t=S.tasks.find(x=>x.id==DT),i=$('dw_n');if(!t||!i)return;const v=i.value.trim();if(!v)return;
  const ex=team().find(x=>x.toLowerCase()==v.toLowerCase());if(!ex){S.team=S.team||[];S.team.push(v)}t.who=ex||v;refDet()}
 
+</script>
+<script id="pe-js">
+/* ===== polish layer: motion + widgets + quick actions ===== */
+(()=>{
+const $=id=>document.getElementById(id),DAY=864e5;
+const sod=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const money=n=>{try{return new Intl.NumberFormat('en',{style:'currency',currency:S.base||'USD',maximumFractionDigits:0}).format(n)}catch(e){return '$'+Math.round(n)}};
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const go0=window.go;window.go=function(t){if($('sheet')&&$('sheet').classList.contains('on'))closeSheet();W.fresh=true;const r=go0.apply(this,arguments);return r};
+const tg0=window.toggle;window.toggle=function(id){const a=document.activeElement,el=a&&a.closest&&a.closest('.pc,.card,.acc,.msg');
+ if(el&&!el._b){el._b=1;el.classList.add('pe-done');setTimeout(()=>tg0(id),170)}else if(!el)tg0(id)};
+const mn=$('main');mn.addEventListener('scroll',()=>document.querySelector('.top').classList.toggle('sc',mn.scrollTop>8),{passive:true});
+const CAT={
+ tasks:{n:'Today',d:'Tasks left today, with progress ring',c:'c1',w:1},
+ next:{n:'Next up',d:'Your next due task',c:'c2',w:1},
+ balance:{n:'Balance',d:'Total across accounts, tap the eye to hide',c:'c3',w:1},
+ spend:{n:'Week spend',d:'Seven day spending bars',c:'c4',w:2},
+ bill:{n:'Next bill',d:'Closest unpaid bill',c:'c5',w:1},
+ inv:{n:'Invoices',d:'How many are unpaid',c:'',w:1},
+ quick:{n:'Quick add',d:'Task, expense, invoice, plan my day',c:'',w:2}};
+const W={fresh:true,last:'',get ids(){try{const v=JSON.parse(localStorage.getItem('fin_wg'));if(Array.isArray(v))return v.filter(k=>CAT[k])}catch(e){}return['tasks','next','balance','spend','quick']},
+ set ids(v){try{localStorage.setItem('fin_wg',JSON.stringify(v))}catch(e){}},
+ hid(){try{return localStorage.getItem('fin_wh')=='1'}catch(e){return false}},
+ body(k){const o=Date.now();
+  if(k=='tasks'){const end=new Date().setHours(23,59,59,999),left=S.tasks.filter(t=>!t.done&&t.due&&t.due<=end).length,dn=S.tasks.filter(t=>t.done&&t.doneAt>=sod()).length,p=left+dn?dn/(left+dn):0;
+   return{a:"go('home')",h:`<svg class="ring" viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" cx="22" cy="22" r="18" data-o="${(113.1*(1-p)).toFixed(1)}" style="stroke-dashoffset:${W.fresh?113.1:(113.1*(1-p)).toFixed(1)}"/></svg><div class="k">${ico('Check')}Today</div><div class="v">${left}</div><div class="s">${left==1?'task':'tasks'} left · ${dn} done</div>`}}
+  if(k=='next'){const t=S.tasks.filter(x=>!x.done&&x.due).sort((a,b)=>a.due-b.due)[0];
+   return{a:t?`openDet(${t.id})`:"openTask()",h:`<div class="k">${ico('Clock')}Next up</div>`+(t?`<div class="t">${E(t.title)}</div><div class="s">${E(fmtDue(t.due))}</div>`:`<div class="t">All clear</div><div class="s">Tap to add a task</div>`)}}
+  if(k=='balance'){const as=S.accts.filter(a=>a.cur==(S.base||'USD')),sum=as.reduce((s,a)=>s+(+a.bal||0),0),hd=W.hid();
+   return{a:"setMode('money')",h:`<div class="k">${ico('Card')}Balance</div><span class="eye" role="button" aria-label="${hd?'Show':'Hide'} balance" onclick="event.stopPropagation();Wg.eye()">${ico(hd?'Hide':'Eye')}</span><div class="v">${hd?'••••':money(sum)}</div><div class="s">${S.accts.length} account${S.accts.length==1?'':'s'}</div>`}}
+  if(k=='spend'){const d0=sod(),days=[...Array(7)].map((_,i)=>{const s=d0-(6-i)*DAY;return S.txs.filter(x=>!x.inc&&x.t>=s&&x.t<s+DAY).reduce((a,x)=>a+x.a,0)}),mx=Math.max(1,...days),tot=days.reduce((a,b)=>a+b,0);
+   return{a:"go('mins')",h:`<div class="k">${ico('Savings')}Last 7 days</div><div class="v" style="margin:6px 0 0">${money(tot)}</div><div class="bars">${days.map((v,i)=>`<i class="${i==6?'td':''}" style="height:${Math.max(6,v/mx*100)}%;${W.fresh?'transform:scaleY(.05)':''}" data-s="1"></i>`).join('')}</div>`}}
+  if(k=='bill'){const b=(S.mbills||[]).filter(x=>!x.paid).sort((a,c)=>a.due-c.due)[0];
+   return{a:"go('mhome')",h:`<div class="k">${ico('Bills')}Next bill</div>`+(b?`<div class="v">${money(b.a)}</div><div class="s">${E(b.n)} · ${E(fmtDue(b.due).split(' · ')[0])}</div>`:`<div class="t">None due</div>`)}}
+  if(k=='inv'){const n=(S.invs||[]).filter(i=>!i.paid).length;return{a:"go('ilist')",h:`<div class="k">${ico('Receipt')}Invoices</div><div class="v">${n}</div><div class="s">unpaid</div>`}}
+  if(k=='quick')return{a:'',h:`<div class="k">${ico('Star')}Quick add</div><div class="qa"><button onclick="openTask()"><span>${ico('Check')}</span>Task</button><button onclick="go('mhome');openMTx()"><span>${ico('Savings')}</span>Expense</button><button onclick="go('inew')"><span>${ico('Receipt')}</span>Invoice</button><button onclick="openAsk()"><span>${ico('Star')}</span>Plan</button></div>`}},
+ eye(){try{localStorage.setItem('fin_wh',W.hid()?'0':'1')}catch(e){}W.paint(1)},
+ tog(k){const a=W.ids,i=a.indexOf(k);i<0?a.push(k):a.splice(i,1);W.ids=a;W.paint(1);W.gal()},
+ gal(){sheet(`<h3 style="margin:6px 0 4px;font-size:22px">Widgets</h3>`+Object.keys(CAT).map(k=>`<div class="wgr"><div><b>${CAT[k].n}</b><small>${CAT[k].d}</small></div><button class="${W.ids.includes(k)?'on':''}" onclick="Wg.tog('${k}')">${W.ids.includes(k)?'Added':'Add'}</button></div>`).join('')+`<p class="wgn">Pin Fin to your phone with Chrome menu, Add to Home screen. For one-tap shortcuts, bookmark these addresses the same way: <code>?a=task</code> <code>?a=expense</code> <code>?a=invoice</code> <code>?a=widgets</code></p>`)},
+ host(){const hm=$('v-home');if(hm&&hm.classList.contains('on')){const h=hm.querySelector('.hh');return h?[h,'afterend']:null}const m=$('v-mhome');return m&&m.classList.contains('on')?[m,'afterbegin']:null},
+ paint(force){const ho=W.host(),old=$('wgt');if(!ho||!S||!S.tasks){if(old&&!ho)old.remove();return}
+  const ids=W.ids,html=`<div class="wh"><b>Widgets</b><button onclick="Wg.gal()">Edit</button></div><div class="wr">`+ids.map((k,i)=>{const b=W.body(k),c=CAT[k];return`<div class="wg ${c.c} ${c.w==2?'w2':''}" style="--i:${i}" ${b.a?`role="button" tabindex="0" onclick="${b.a}" onkeydown="event.key=='Enter'&&this.click()"`:''}>${b.h}</div>`}).join('')+`</div>`,key=html+(ho[0].id||'h');
+  if(old&&old.parentNode&&old.dataset.k==key&&!force)return;
+  const sl=old?(old.querySelector('.wr')||{}).scrollLeft||0:0;if(old)old.remove();
+  const el=document.createElement('section');el.id='wgt';el.dataset.k=key;if(W.fresh)el.className='in';el.innerHTML=html;ho[0].insertAdjacentElement(ho[1],el);
+  const wr=el.querySelector('.wr');if(wr)wr.scrollLeft=sl;
+  if(W.fresh){W.fresh=false;requestAnimationFrame(()=>requestAnimationFrame(()=>{el.querySelectorAll('.ring .fg').forEach(c=>c.style.strokeDashoffset=c.dataset.o);el.querySelectorAll('.bars i').forEach(i=>i.style.transform='')}))}}};
+window.Wg=W;
+let raf=0;const kick=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{ob.disconnect();try{W.paint()}finally{obs()}})};
+const ob=new MutationObserver(kick),obs=()=>['v-home','v-mhome'].forEach(id=>$(id)&&ob.observe($(id),{childList:true,subtree:false,attributes:true,attributeFilter:['class']}));
+obs();new MutationObserver(kick).observe($('hv2')?$('hv2').parentNode:$('v-home'),{childList:true});
+// quick actions from URL: ?a=task | expense | invoice | widgets
+const act=new URLSearchParams(location.search).get('a');
+if(act){let n=0;const iv=setInterval(()=>{if(++n>60)clearInterval(iv);if(typeof USER!=='undefined'&&USER&&$('splash').hidden){clearInterval(iv);setTimeout(()=>{({task:()=>openTask(),expense:()=>{go('mhome');openMTx()},invoice:()=>go('inew'),widgets:()=>W.gal()}[act]||(()=>0))()},350)}},250)}
+})();
 </script></body></html>
