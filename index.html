@@ -3043,4 +3043,88 @@ const _mh=mhomeHTML;mhomeHTML=function(){return _mh().replace(/<div class="ws"[\
 navMode='';render();
 })();
 </script>
+<style id="md3">
+/* Material 3 tokens */
+html,html[data-theme]{--bg:#f4f3f1!important;--surf:#fff!important;--gl:#fff!important;--ink:#1b1b1f!important;--mute:#6b6b70!important;--line:#e8e6e2!important;--rim:#e0ded9!important;--blue:#b3401f!important;--dk:#1b1b1f!important;--pc:#ffdbd0;--onpc:#3a0b00;--pri:#b3401f;--onpri:#fff}
+html[data-theme=dark]{--bg:#131316!important;--surf:#1f1f23!important;--gl:#1f1f23!important;--ink:#e5e1e6!important;--mute:#a5a2a9!important;--line:#2c2c31!important;--rim:#38383e!important;--blue:#ffb59e!important;--dk:#1f1f23!important;--pc:#7d2c12;--onpc:#ffdbd0;--pri:#ffb59e;--onpri:#5d1800}
+html body,html body .app{background:var(--bg);color:var(--ink);font-family:Roboto,"Inter",system-ui,sans-serif}
+html body .top{background:var(--bg)!important;box-shadow:none}
+/* cards: 24dp, tonal, no shadow */
+html body .app :is(.chead,.ctot,.acc,.set,.gcard,.tot,.msg,.sxcta){background:var(--surf)!important;color:var(--ink)!important;border:0!important;border-radius:24px!important;box-shadow:none!important}
+html body .app .chead{margin:8px 16px;overflow:hidden}
+html body .app .chead :is(small,.lbl,.mbig,.mup,.mup b,.mbig button,span){color:inherit}
+/* buttons: full pill; primary = filled, rest = tonal */
+html body :is(.pill,.save,.chip,.wacts button,.mact button,.wcur button,.seg button,#sub button){border-radius:100px!important}
+html body :is(.pill,.save,.chip.on,.seg button.on,.tg button.on,.wcur button.on,.dp.on,.mact button:first-child,.wacts button:first-child,.chead .mbig button,.ctot .x7eye,.sxcta .ic2,#sub button.on){background:var(--pri)!important;color:var(--onpri)!important}
+html body .pill.g,html body .mact button:not(:first-child),html body .wacts button:not(:first-child){background:var(--pc)!important;color:var(--onpc)!important}
+html body :is(.gear,.av,.hav,.pav,.logo,.cbtn){background:var(--pc)!important;color:var(--onpc)!important}
+html body .app :is(input,select,textarea){border-radius:12px!important;border:1px solid var(--rim)}
+html body .sheet{background:var(--surf)!important;border-radius:28px 28px 0 0!important;color:var(--ink)}
+/* navigation bar + FAB */
+html body #nav#nav{left:0;right:0;bottom:0;border-radius:0;border:0;padding:8px 6px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surf)!important;box-shadow:none}
+html body #nav#nav button[data-k]{color:var(--mute)!important;background:none!important}
+html body #nav#nav button[data-k].on{color:var(--ink)!important;background:none!important}
+html body #nav#nav button[data-k] .ic{width:60px!important;height:30px!important;border-radius:16px;display:grid;place-items:center;transition:background-color 200ms cubic-bezier(.2,0,0,1)}
+html body #nav#nav button[data-k] .ic svg{width:23px;height:23px}
+html body #nav#nav button[data-k].on .ic{background:var(--pc)!important;color:var(--onpc)}
+html body #nav#nav .cadd{background:var(--pri)!important;border-radius:16px!important}
+html body #nav#nav .cadd svg{stroke:var(--onpri)!important}
+html body #qm div{background:var(--surf)}html body #qm button{color:var(--ink)}
+/* home wallet slider in card pastels */
+.wx button{color:#1b1b1f}
+.wx button:nth-child(6n+1){--c:#d9d5cd!important}.wx button:nth-child(6n+2){--c:#aab6e8!important}.wx button:nth-child(6n+3){--c:#8fcf94!important}.wx button:nth-child(6n+4){--c:#f4ff8a!important}.wx button:nth-child(6n+5){--c:#c58bf5!important}.wx button:nth-child(6n){--c:#f57ac4!important}
+html body .app .chead *:not(button):not(button *){color:var(--ink)!important;background-color:transparent}
+html body h1.mh{display:block}html body .mh span{display:block!important}
+html body #nav#nav button[data-k] .ic{border-radius:16px!important}
+html body .mact button{border-color:transparent!important}
+html body .app .chead button:not(.x7eye){background:var(--pc)!important;color:var(--onpc)!important;border-color:transparent!important}
+html body .app .chead button *{color:inherit!important}
+html body .app .chead .mbig{font-size:clamp(28px,9vw,44px)!important;flex-wrap:wrap}
+/* card stack */
+.mh{padding:8px 24px 0;font-size:34px;font-weight:700;line-height:1.05;letter-spacing:-.02em}.mh span{display:block;color:var(--mute);opacity:.7}
+.mtot{padding:8px 24px 0;color:var(--mute);font-size:14px}
+.stk{position:relative;margin:20px 24px 12px;touch-action:none;user-select:none;transition:height 300ms cubic-bezier(.2,0,0,1)}
+.stk button{position:absolute;left:0;right:0;top:0;height:200px;padding:14px 18px;border-radius:18px;overflow:hidden;text-align:left;color:#1b1b1f;background:var(--c);box-shadow:0 -3px 12px #0002;display:flex;flex-direction:column;justify-content:space-between;transition:transform 400ms cubic-bezier(.05,.7,.1,1),opacity 200ms}
+.stk i{position:absolute;left:0;right:0;top:48px;height:108px;background:var(--a);opacity:0;transition:opacity 200ms}
+.stk .on i{opacity:1}
+.stk .v0 i{-webkit-mask:radial-gradient(circle 54px at 54px 50%,#000 98%,#0000) 0 0/33.4% 100% repeat-x;mask:radial-gradient(circle 54px at 54px 50%,#000 98%,#0000) 0 0/33.4% 100% repeat-x}
+.stk .v1 i{clip-path:polygon(0 100%,33% 0,33% 100%,66% 0,66% 100%,100% 0,100% 100%)}
+.stk .v2 i{background:repeating-linear-gradient(8deg,var(--a) 0 6px,#0000 6px 16px)}
+.stk span,.stk strong{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.stk b{font-size:17px}.stk em{font-style:normal;font-weight:400;opacity:.6}
+.stk strong{font-size:32px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stk small{font-size:13px;font-weight:400;opacity:.6;letter-spacing:.04em}
+.sbar{display:flex;justify-content:space-between;align-items:center;margin:0 24px 8px}
+.sbar button{min-width:52px;height:52px;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px dashed var(--rim);font-size:20px;color:var(--ink)}
+.sbar .addc{border:0;font-size:13px;color:var(--mute)}.sbar .addc b{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:20px}
+.sbar button:active,.stk button:active{filter:brightness(.93)}
+@media(prefers-reduced-motion:reduce){.stk,.stk button{transition:none}}
+</style>
+<script>
+(()=>{
+/* design is light-first: "system" means light; dark is still in Settings */
+applyTheme=()=>document.documentElement.setAttribute('data-theme',S.theme=='dark'?'dark':'light');
+const C=[['#d9d5cd','#db4b30'],['#8d8d89','#4a4a55'],['#aab6e8','#5866b8'],['#d8d4c4','#2f8f5f'],['#8fcf94','#24613a'],['#f4ff8a','#f0b429'],['#f2465a','#8f1024'],['#c58bf5','#6b21a8'],['#f57ac4','#a3195b']];
+let SEL=null,HIST=[];
+const amt=a=>HIDE?'••••':fm(a.bal,a.cur);
+const paint=()=>{const k=$('stk');if(!k)return;const L=[...k.children];let i=L.findIndex(c=>+c.dataset.id==SEL);if(i<0){i=0;SEL=+L[0].dataset.id}
+ const up=Math.min(i,5),dn=Math.min(L.length-1-i,5);k.style.height=200+(up+dn)*30+'px';
+ L.forEach((c,j)=>{const d=j-i,n=Math.abs(d);c.style.transformOrigin=d<0?'50% 0':'50% 100%';c.style.transform=`translateY(${(up+d*1)*30}px) scale(${1-Math.min(n,5)*.045})`;c.style.zIndex=50-n;c.style.opacity=n>5?0:1;c.style.pointerEvents=n>5?'none':'';c.tabIndex=n>5?-1:0;c.classList.toggle('on',!d);c.setAttribute('aria-current',!d)});
+ $('wd').innerHTML=detail(acct(SEL))};
+const pick=id=>{if(id==SEL)return;HIST.push(SEL);SEL=id;paint();hap()};
+const step=d=>{const L=[...$('stk').children],c=L[L.findIndex(c=>+c.dataset.id==SEL)+d];if(c)pick(+c.dataset.id)};
+let y0=null,moved=false;
+document.addEventListener('pointerdown',e=>{y0=e.target.closest('#stk')?e.clientY:null;moved=false});
+document.addEventListener('pointermove',e=>{if(y0==null)return;const d=e.clientY-y0;if(Math.abs(d)>36){step(d>0?-1:1);y0=e.clientY;moved=true}});
+document.addEventListener('pointerup',()=>y0=null);document.addEventListener('pointercancel',()=>y0=null);
+window.stk={tap:id=>{if(moved)return;id==SEL?openAcc(id):pick(id)},top:()=>pick(+$('stk').firstElementChild.dataset.id),undo:()=>{const id=HIST.pop();if(id!=null&&acct(id)){SEL=id;paint()}}};
+const detail=a=>{const T=S.txs.filter(t=>t.acc==a.id).sort((x,y)=>y.t-x.t).slice(0,8);
+ return `<div class="wacts"><button onclick="openMTx({k:${a.id},inc:true})">Add money</button><button onclick="openMTx({k:${a.id}})">Spend</button><button onclick="openAcc(${a.id})">Manage</button></div><div class="msec"><span>${esc(a.name)} activity</span></div>`+(T.map(t=>`<div class="wrow"><span>${esc(t.m||t.c||'Entry')}<small>${new Date(t.t).toLocaleDateString('en',{day:'numeric',month:'short'})}</small></span><b>${t.inc?'+':'−'}${HIDE?'••••':fm(t.a,a.cur)}</b></div>`).join('')||'<p class="wnone">No activity yet.</p>')};
+accHTML=function(){mi();const A=S.accts,tot=homeCurs().map(c=>{const v=A.filter(a=>a.cur==c).reduce((s,a)=>s+a.bal,0);return HIDE?c+' ••••':fm(v,c)}).join(' · ');
+ return `<h1 class="mh">Manage<span>Your Wallets</span></h1><div class="mtot">${esc(tot)} <button onclick="togHide()" aria-pressed="${HIDE}"><u>${HIDE?'Show':'Hide'}</u></button></div>`+
+ (A.length?`<div class="stk" id="stk">${A.map((a,i)=>{const[c,x]=C[i%C.length];return `<button class="v${i%3}" data-id="${a.id}" style="--c:${c};--a:${x}" onclick="stk.tap(${a.id})"><i></i><span><b>${esc(a.name)} <em>${esc(a.type||'Account')}</em></b><small>${a.cur}</small></span><strong>${amt(a)}<small>•••• ${String(a.id).slice(-4)}</small></strong></button>`}).join('')}</div><div class="sbar"><button onclick="stk.top()" aria-label="First card">⤒</button><button class="addc" onclick="openAccM()"><b>+</b>Add card</button><button onclick="stk.undo()" aria-label="Previous card">↩</button></div><div id="wd"></div>`:`<button class="add" onclick="openAccM()">+ Add card</button>`)+goalsHTML()};
+new MutationObserver(paint).observe($('v-macc'),{childList:true});
+applyTheme();render();
+})();
+</script>
 </body></html>
