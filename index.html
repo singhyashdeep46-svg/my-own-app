@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fin – Tasks &amp; Reminders</title>
+<title>Fin – Money</title>
 <meta name="description" content="Fin keeps your tasks, reminders, money and invoices in one calm place.">
 <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F7F7F2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#11130F" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Fin – Tasks &amp; Reminders"><meta property="og:description" content="Your day, in one calm place."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fin">
@@ -1264,7 +1264,7 @@ function quickAdd(){const s=$('pin').value.trim();if(!s)return;let t=s,d=null,m=
 function beep(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.setValueAtTime(.08,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.6);o.start();o.stop(c.currentTime+.6)}catch(e){}}
 function ring(t){beep();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}toast('⏰ '+t.title+' · tap to snooze 10m',()=>snooze(t.id,10));
  try{if('Notification' in window&&Notification.permission=='granted')new Notification('Reminder: '+t.title,{body:fmtDue(t.due),tag:'t'+t.id})}catch(e){}}
-function chk(){if(!USER)return;const n=Date.now();let hit=0;S.tasks.forEach(t=>{if(t.done||!t.due||t.rem==null||t.fired)return;if(n>=t.due-t.rem*MIN){t.fired=true;hit++;ring(t)}});if(hit)render();else renderNav()}
+function chk(){return;/* tasks removed */const n=Date.now();let hit=0;S.tasks.forEach(t=>{if(t.done||!t.due||t.rem==null||t.fired)return;if(n>=t.due-t.rem*MIN){t.fired=true;hit++;ring(t)}});if(hit)render();else renderNav()}
 setInterval(chk,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 const notiOn=()=>'Notification' in window&&Notification.permission=='granted';
 function askNoti(){if(!('Notification' in window)){toast('Notifications not supported here');return}Notification.requestPermission().then(()=>{toast(notiOn()?'Notifications on':'Notifications blocked');if(S.tab=='set')renderSet()}).catch(()=>{})}
@@ -1616,7 +1616,7 @@ function doXfer(id){const a=acct(id),b=S.accts.find(x=>x.id==+$('xf_t').value),v
 /* render hook: avatar + due-bill alert */
 let DUEN=0;const _R9=render;
 render=function(){_R9();try{paintAvatar()}catch(e){}
- if(!DUEN&&USER&&!LOADING){DUEN=1;setTimeout(()=>{const t=new Date().setHours(0,0,0,0),o=(S.mbills||[]).filter(b=>!b.paid&&b.due<t+2*DAY),od=o.filter(b=>b.due<t).length;if(o.length)toast(o.length+(o.length>1?' bills':' bill')+(od?' overdue or':'')+' due soon')},1500)}};
+ if(false){DUEN=1;setTimeout(()=>{const t=new Date().setHours(0,0,0,0),o=(S.mbills||[]).filter(b=>!b.paid&&b.due<t+2*DAY),od=o.filter(b=>b.due<t).length;if(o.length)toast(o.length+(o.length>1?' bills':' bill')+(od?' overdue or':'')+' due soon')},1500)}};
 /* ===== v10: themed dropdowns + date picker + calendar ===== */
 (function(){const st=document.createElement('style');st.textContent=`
 select.ddh,input.ddh{display:none!important}
@@ -2983,5 +2983,64 @@ const _r=renderNav;renderNav=function(){_r();const nv=$('nav');shut();
   L.forEach(([l,f])=>{const b=document.createElement('button');b.textContent=l;b.onclick=f;box.append(b)});
   qm.replaceChildren(box);qm.hidden=false;a.setAttribute('aria-expanded','true')}};
 navMode='';render()})();
+</script>
+<style id="money-only">
+/* top bar: tasks + invoices switcher gone */
+.top #modes,.top .plus,.top #avs,.fab,.ask{display:none!important}
+.top{justify-content:flex-end}
+/* nav: 2 tabs | + | 2 tabs, equal widths */
+#nav#nav{display:grid!important;grid-template-columns:1fr 1fr 64px 1fr 1fr;align-items:center;gap:2px;left:12px;right:12px;padding:6px;border-radius:28px;background:#0f100d;border:1px solid #ffffff14}
+#nav .nl,#nav .nr{display:contents}
+#nav [data-k=mhome]{order:1}#nav [data-k=mspend]{order:2}#nav .cadd{order:3}#nav [data-k=mloans]{order:4}#nav [data-k=macc]{order:5}
+#nav button[data-k]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%!important;min-width:0;height:54px!important;margin:0!important;padding:0!important;flex:none!important;font-size:11px!important;font-weight:600;border-radius:20px!important;background:none!important;color:#8d9085!important;animation:none!important}
+#nav button[data-k].on{color:#d9ff3f!important;background:#d9ff3f1a!important}
+#nav button[data-k] .ic{width:24px!important;height:24px!important;animation:none!important}
+#nav button[data-k] .lb{display:block!important;max-width:none!important;opacity:1!important;margin:0!important}
+#nav .cadd{justify-self:center;width:52px!important;height:52px!important;margin:0!important;border-radius:18px!important;box-shadow:none!important}
+#nav button:active{transform:scale(.95)}
+/* wallets */
+.wx{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 28px 8px;scrollbar-width:none}
+.wx::-webkit-scrollbar{display:none}
+.wx button{flex:0 0 86%;scroll-snap-align:center;height:176px;padding:20px;border-radius:24px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;color:#fff;background:var(--c);box-shadow:inset 0 1px 0 #ffffff33;transition:transform 160ms cubic-bezier(.23,1,.32,1),opacity 200ms ease}
+.wx button.off{transform:scale(.95);opacity:.55}.wx button:active{transform:scale(.97)}
+.wx b{font-size:20px}.wx small{display:block;font-size:12px;opacity:.75;margin-top:2px}
+.wx strong{font:600 30px/1.1 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wacts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 20px 4px}
+.wacts button{min-height:48px;border-radius:16px;background:var(--line);color:var(--ink);font-weight:600;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.wacts button:first-child{background:#d9ff3f;color:#11130f}.wacts button:active{transform:scale(.97)}
+.wrow{display:flex;justify-content:space-between;gap:12px;margin:0 20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.wrow small{display:block;color:var(--mute);font-size:12px}.wrow b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.wnone{margin:12px 20px;color:var(--mute);text-align:center}
+@media(prefers-reduced-motion:reduce){.wx button,.wacts button{transition:none}}
+</style>
+<script>
+(()=>{
+openTask=openInv=()=>go('mhome');
+const ok=t=>(t!='mbills'&&NAVS.money.some(x=>x[0]==t))||t=='set'||t=='cal';
+const _go=go;go=function(t){S.mode='money';return _go(ok(t)?t:'mhome')};
+const _sm=syncMode;syncMode=function(){S.mode='money';if(!ok(S.tab))S.tab='mhome';_sm()};
+const _rm=renderMoney;renderMoney=function(){_rm();const e=$('v-mspend'),i=e.innerHTML.indexOf('<div class="msec"><span>Bills</span></div>');if(i>-1)e.innerHTML=e.innerHTML.slice(0,i)};
+const COL=['#4338ca','#0f766e','#b4400f','#9d174d','#1d4ed8','#3f6212'];
+let SEL=null;
+const money=(v,c)=>HIDE?'••••':fm(v,c);
+const slider=(L,fn)=>`<div class="wx">${L.map(a=>`<button data-id="${a.id}" style="--c:${COL[S.accts.indexOf(a)%COL.length]}" onclick="${fn}(${a.id},this)"><span><b>${esc(a.name)}</b><small>${esc(a.type||'Account')} · ${a.cur}${a.bal<0?' · Overdrawn':''}</small></span><strong>${money(a.bal,a.cur)}</strong></button>`).join('')}</div>`;
+const detail=a=>{const T=S.txs.filter(t=>t.acc==a.id).sort((x,y)=>y.t-x.t).slice(0,8);
+ return `<div class="wacts"><button onclick="openMTx({k:${a.id},inc:true})">Add money</button><button onclick="openMTx({k:${a.id}})">Spend</button><button onclick="openAcc(${a.id})">Manage</button></div><div class="msec"><span>${esc(a.name)} activity</span></div>`+
+ (T.map(t=>`<div class="wrow"><span>${esc(t.m||t.c||'Entry')}<small>${new Date(t.t).toLocaleDateString('en',{day:'numeric',month:'short'})}</small></span><b>${t.inc?'+':'−'}${money(t.a,a.cur)}</b></div>`).join('')||'<p class="wnone">Nothing yet. Add money or record a spend.</p>')};
+window.wxPick=(id,el)=>{if(SEL==id&&!el.classList.contains('off'))openAcc(id);else el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
+window.wxOpen=id=>{SEL=id;setCur(acct(id).cur);go('macc');sync()};
+function sync(){const x=document.querySelector('#v-macc .wx'),d=$('wd');if(!x||!d)return;const b=x.querySelector(`[data-id="${SEL}"]`)||x.firstElementChild;SEL=+b.dataset.id;
+ x.scrollLeft=b.offsetLeft-x.offsetLeft-(x.clientWidth-b.offsetWidth)/2;mark(x);d.innerHTML=detail(acct(SEL))}
+const mark=x=>[...x.children].forEach(c=>c.classList.toggle('off',+c.dataset.id!=SEL));
+let T;document.addEventListener('scroll',e=>{const x=e.target;if(!x.matches||!x.matches('#v-macc .wx'))return;clearTimeout(T);T=setTimeout(()=>{const m=x.getBoundingClientRect().left+x.clientWidth/2,d=c=>{const r=c.getBoundingClientRect();return Math.abs(r.left+r.width/2-m)},b=[...x.children].sort((p,q)=>d(p)-d(q))[0];if(b&&+b.dataset.id!=SEL){SEL=+b.dataset.id;mark(x);$('wd').innerHTML=detail(acct(SEL));hap()}},90)},true);
+accHTML=function(){mi();const cs=homeCurs(),cur=selCur(cs),A=S.accts.filter(a=>a.cur==cur),tot=A.reduce((s,a)=>s+a.bal,0);
+ return `<div class="x7whd"><div><h2>Wallets</h2><div class="sub">Swipe to switch accounts</div></div><button class="x7wadd" aria-label="Add account" onclick="openAccM()">${sv('<path d="M12 5v14M5 12h14"/>',22)}</button></div>`
+ +walletHero(A,cur,esc(money(tot,cur)))
+ +(cs.length>1?`<div class="wcur" role="group" aria-label="Currency">${cs.map(c=>`<button class="${c==cur?'on':''}" aria-pressed="${c==cur}" onclick="setCur('${c}')">${c}</button>`).join('')}</div>`:'')
+ +(A.length?slider(A,'wxPick')+'<div id="wd"></div>':`<button class="add" onclick="openAccM()">+ Add account</button>`)+goalsHTML()};
+new MutationObserver(sync).observe($('v-macc'),{childList:true});
+const _mh=mhomeHTML;mhomeHTML=function(){return _mh().replace(/<div class="ws"[\s\S]*?<i class="wf"><\/i><\/div>/,()=>slider(S.accts,'wxOpen'))};
+navMode='';render();
+})();
 </script>
 </body></html>
